@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wendia Fáabà — Plus rien pour nous sans nous !</title>
+  <meta name="description" content="Association Wendia Fáabà : promotion des DSSR, autonomisation des jeunes, lutte contre les violences, cohésion sociale et paix au Bénin.">
+  <meta name="keywords" content="Wendia Fáabà, association jeunes, Bénin, DSSR, autonomisation, paix, Parakou">
+  <meta property="og:title" content="Wendia Fáabà — Plus rien pour nous sans nous !">
+  <meta property="og:description" content="Association de jeunes pour la promotion des DSSR, l'autonomisation et la paix au Bénin.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_BJ">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style>
+    /* ========== MODIFIER: COULEURS — Changez les couleurs ici ========== */
+    :root {
+      --orange: #E85A1E;
+      --orange-dark: #C94A14;
+      --orange-light: #F4A261;
+      --orange-glow: rgba(232,90,30,0.25);
+      --purple: #6B4C9A;
+      --purple-dark: #523A78;
+      --purple-light: #9B7FC7;
+      --black: #080808;
+      --dark: #111111;
+      --dark2: #181818;
+      --dark-card: #1C1C1C;
+      --gray-700: #555;
+      --gray-500: #888;
+      --gray-400: #aaa;
+      --gray-300: #ccc;
+      --gray-200: #e0e0e0;
+      --white: #f5f5f5;
+      --pure-white: #ffffff;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'DM Sans', 'Segoe UI', sans-serif;
+      --radius: 14px;
+      --radius-sm: 8px;
+      --transition: 0.4s cubic-bezier(.25,.46,.45,.94);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;font-size:16px;scroll-padding-top:80px}
+    body{font-family:var(--font-body);background:var(--black);color:var(--gray-300);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+    img{max-width:100%;height:auto;display:block}
+    a{color:var(--orange);text-decoration:none;transition:color var(--transition)}
+    a:hover{color:var(--orange-light)}
+    ul{list-style:none}
+    h1,h2,h3,h4{font-family:var(--font-display);line-height:1.15;color:var(--pure-white)}
+    .container{max-width:1180px;margin:0 auto;padding:0 24px}
+    section{position:relative}
+
+    /* ========== SKIP LINK ========== */
+    .skip-link{position:absolute;top:-100%;left:16px;background:var(--orange);color:#fff;padding:12px 24px;border-radius:var(--radius-sm);z-index:10000;font-weight:700}
+    .skip-link:focus{top:16px}
+
+    /* ========== NAVBAR ========== */
+    .navbar{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(8,8,8,0.6);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.04);transition:all .4s}
+    .navbar.scrolled{background:rgba(8,8,8,0.95);box-shadow:0 4px 30px rgba(0,0,0,.5)}
+    .nav-inner{display:flex;align-items:center;justify-content:space-between;height:70px}
+    .nav-brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:700;color:var(--orange);font-size:1.15rem}
+    .nav-brand svg{width:36px;height:36px}
+    .nav-links{display:flex;align-items:center;gap:2px}
+    .nav-links a{color:var(--gray-400);font-size:.88rem;font-weight:500;padding:8px 14px;border-radius:var(--radius-sm);transition:all var(--transition)}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange);background:rgba(232,90,30,.06)}
+    .nav-cta{background:var(--orange)!important;color:#fff!important;padding:10px 24px!important;border-radius:50px!important;font-weight:700!important}
+    .nav-cta:hover{background:var(--orange-dark)!important;transform:translateY(-1px)}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:8px;z-index:1001}
+    .hamburger span{width:24px;height:2px;background:var(--gray-300);border-radius:2px;transition:all .3s}
+    .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px)}
+    .hamburger.active span:nth-child(2){opacity:0}
+    .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
+
+    /* ========== BUTTONS ========== */
+    .btn{display:inline-flex;align-items:center;gap:8px;padding:15px 34px;border-radius:50px;font-weight:700;font-size:.92rem;font-family:var(--font-body);cursor:pointer;border:none;transition:all var(--transition);text-align:center}
+    .btn-primary{background:var(--orange);color:#fff;box-shadow:0 4px 24px var(--orange-glow)}
+    .btn-primary:hover{background:var(--orange-dark);color:#fff;transform:translateY(-3px);box-shadow:0 8px 32px var(--orange-glow)}
+    .btn-outline{background:transparent;color:var(--gray-300);border:2px solid rgba(255,255,255,.12)}
+    .btn-outline:hover{border-color:var(--orange);color:var(--orange);transform:translateY(-3px)}
+    .btn-white{background:#fff;color:var(--orange);font-weight:800}
+    .btn-white:hover{background:var(--dark);color:var(--orange);transform:translateY(-3px)}
+
+    /* ========== HERO ========== */
+    .hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:100px 0 60px}
+    .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 25% 45%,rgba(232,90,30,.14) 0%,transparent 55%),radial-gradient(ellipse at 75% 25%,rgba(107,76,154,.1) 0%,transparent 50%),radial-gradient(ellipse at 50% 85%,rgba(232,90,30,.06) 0%,transparent 45%)}
+    .hero-dots{position:absolute;inset:0;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='20' cy='20' r='1.5' fill='%23fff'/%3E%3C/svg%3E")}
+    .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:1}
+    .hero-content{max-width:560px}
+    .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(232,90,30,.1);border:1px solid rgba(232,90,30,.25);color:var(--orange);font-size:.82rem;font-weight:600;padding:8px 18px;border-radius:50px;margin-bottom:28px}
+    .hero-title{font-size:clamp(2.2rem,5vw,3.6rem);font-weight:800;line-height:1.08;margin-bottom:10px}
+    .hero-title .hl{color:var(--orange);position:relative;display:inline-block}
+    .hero-title .hl::after{content:'';position:absolute;bottom:2px;left:0;right:0;height:6px;background:var(--orange);opacity:.18;border-radius:3px}
+    .hero-slogan{font-size:1.2rem;color:var(--purple-light);font-style:italic;font-family:var(--font-display);margin-bottom:18px}
+    .hero-desc{font-size:1rem;color:var(--gray-500);margin-bottom:36px;max-width:480px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+    .hero-visual{display:flex;justify-content:center;align-items:center}
+    .hero-circle{width:380px;height:380px;border-radius:50%;background:linear-gradient(135deg,rgba(232,90,30,.12),rgba(107,76,154,.12));border:2px solid rgba(232,90,30,.15);display:flex;align-items:center;justify-content:center;position:relative;animation:heroFloat 7s ease-in-out infinite}
+    .hero-circle::before{content:'';position:absolute;inset:-24px;border-radius:50%;border:1px dashed rgba(232,90,30,.1);animation:spin 40s linear infinite}
+    .hero-circle::after{content:'';position:absolute;inset:-48px;border-radius:50%;border:1px dashed rgba(107,76,154,.07);animation:spin 60s linear infinite reverse}
+    .hero-logo-text{text-align:center;color:var(--orange);font-family:var(--font-display);font-weight:800;font-size:2.8rem;line-height:1.1;text-shadow:0 0 60px var(--orange-glow)}
+    .hero-logo-text small{display:block;font-size:.55em;color:var(--purple-light);font-weight:600;letter-spacing:1px;margin-top:4px}
+    @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .float-card{position:absolute;background:var(--dark-card);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:14px 20px;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+    .float-card.fc1{top:5%;right:-15%;animation:heroFloat 5s ease-in-out infinite}
+    .float-card.fc2{bottom:8%;left:-12%;animation:heroFloat 6s ease-in-out infinite 1.5s}
+    .float-card .fc-num{font-size:1.5rem;font-weight:800;color:var(--orange);font-family:var(--font-display)}
+    .float-card .fc-lbl{font-size:.75rem;color:var(--gray-500)}
+
+    /* ========== SECTIONS ========== */
+    .sec{padding:100px 0}
+    .sec-dark{background:var(--dark)}
+    .sec-darker{background:var(--dark2)}
+    .sec-black{background:var(--black)}
+    .sec-header{text-align:center;margin-bottom:56px}
+    .sec-label{display:inline-block;color:var(--orange);font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:3px;margin-bottom:12px}
+    .sec-title{font-size:clamp(1.7rem,3.5vw,2.6rem);font-weight:800;margin-bottom:14px}
+    .sec-sub{font-size:1rem;color:var(--gray-500);max-width:580px;margin:0 auto}
+    .sec-line{width:56px;height:4px;background:linear-gradient(90deg,var(--orange),var(--purple));border-radius:2px;margin:16px auto 0}
+
+    /* ========== IMPACT COUNTERS ========== */
+    .impact-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+    .impact-card{text-align:center;padding:36px 16px;background:var(--dark-card);border-radius:var(--radius);border:1px solid rgba(255,255,255,.04);transition:all var(--transition)}
+    .impact-card:hover{transform:translateY(-5px);border-color:rgba(232,90,30,.15);box-shadow:0 8px 30px rgba(232,90,30,.08)}
+    .impact-icon{width:52px;height:52px;margin:0 auto 14px;background:rgba(232,90,30,.08);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--orange)}
+    .impact-num{font-size:2.4rem;font-weight:800;color:var(--orange);font-family:var(--font-display)}
+    .impact-lbl{font-size:.85rem;color:var(--gray-500);margin-top:4px}
+
+    /* ========== PROGRAM CARDS ========== */
+    .prog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(265px,1fr));gap:24px}
+    .prog-card{background:var(--dark-card);border-radius:var(--radius);padding:32px 26px;border:1px solid rgba(255,255,255,.04);transition:all var(--transition);position:relative;overflow:hidden}
+    .prog-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--orange),var(--purple));transform:scaleX(0);transform-origin:left;transition:transform var(--transition)}
+    .prog-card:hover::before{transform:scaleX(1)}
+    .prog-card:hover{transform:translateY(-6px);box-shadow:0 12px 40px rgba(0,0,0,.4);border-color:rgba(232,90,30,.12)}
+    .prog-icon{width:48px;height:48px;background:rgba(232,90,30,.08);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:var(--orange);margin-bottom:18px}
+    .prog-card h3{font-size:1.12rem;margin-bottom:10px}
+    .prog-card p{font-size:.88rem;color:var(--gray-500);line-height:1.7}
+    .prog-link{display:inline-flex;align-items:center;gap:6px;margin-top:18px;font-size:.85rem;font-weight:600;color:var(--orange)}
+    .prog-link:hover{gap:12px}
+
+    /* ========== ABOUT SECTION ========== */
+    .about-split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+    .about-content h2{font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:16px}
+    .about-content p{color:var(--gray-500);margin-bottom:14px;font-size:.95rem}
+    .about-visual{height:360px;border-radius:20px;background:linear-gradient(135deg,rgba(232,90,30,.12),rgba(107,76,154,.12));border:1px solid rgba(232,90,30,.08);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+    .about-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,rgba(232,90,30,.15),transparent 60%)}
+    .about-visual i{font-size:5rem;color:var(--orange);opacity:.25}
+
+    /* ========== VALUES ========== */
+    .val-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+    .val-card{background:var(--dark-card);border-radius:var(--radius);padding:32px 24px;border:1px solid rgba(255,255,255,.04);text-align:center;transition:all var(--transition)}
+    .val-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+    .val-card i{font-size:1.8rem;color:var(--orange);margin-bottom:14px;display:block}
+    .val-card h3{font-size:1rem;margin-bottom:8px}
+    .val-card p{font-size:.85rem;color:var(--gray-500)}
+
+    /* ========== GOVERNANCE TABS ========== */
+    .gov-tabs{display:flex;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+    .gov-tab{padding:11px 22px;border-radius:50px;font-size:.87rem;font-weight:600;cursor:pointer;background:var(--dark-card);color:var(--gray-500);border:1px solid rgba(255,255,255,.06);transition:all var(--transition);font-family:var(--font-body)}
+    .gov-tab:hover,.gov-tab.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+    .gov-panel{display:none}
+    .gov-panel.active{display:block;animation:fadeUp .4s ease}
+
+    /* ========== TEAM CARDS ========== */
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:24px}
+    .team-card{background:var(--dark-card);border-radius:var(--radius);padding:30px 22px;text-align:center;border:1px solid rgba(255,255,255,.04);transition:all var(--transition)}
+    .team-card:hover{transform:translateY(-4px);box-shadow:0 8px 28px rgba(0,0,0,.3);border-color:rgba(232,90,30,.12)}
+    .team-avatar{width:80px;height:80px;border-radius:50%;margin:0 auto 14px;background:linear-gradient(135deg,var(--orange),var(--purple));display:flex;align-items:center;justify-content:center;font-size:1.6rem;color:#fff;font-family:var(--font-display);font-weight:700}
+    .team-card h3{font-size:1rem;margin-bottom:2px}
+    .team-role{font-size:.8rem;color:var(--orange);font-weight:600;margin-bottom:8px}
+    .team-card>p:last-child{font-size:.82rem;color:var(--gray-500)}
+
+    /* ========== BLOG CARDS ========== */
+    .blog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+    .blog-card{background:var(--dark-card);border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.04);transition:all var(--transition)}
+    .blog-card:hover{transform:translateY(-5px);box-shadow:0 12px 40px rgba(0,0,0,.4)}
+    .blog-thumb{width:100%;height:190px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,rgba(232,90,30,.1),rgba(107,76,154,.1))}
+    .blog-thumb i{font-size:2.8rem;color:var(--orange);opacity:.35}
+    .blog-body{padding:22px}
+    .blog-tag{display:inline-block;font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--orange);background:rgba(232,90,30,.08);padding:4px 12px;border-radius:50px;margin-bottom:10px}
+    .blog-card h3{font-size:1.05rem;margin-bottom:8px;line-height:1.4}
+    .blog-card .blog-body>p{font-size:.86rem;color:var(--gray-500);margin-bottom:14px}
+    .blog-meta{font-size:.78rem;color:var(--gray-700);display:flex;gap:14px}
+
+    /* ========== TESTIMONIALS ========== */
+    .testi-wrap{max-width:740px;margin:0 auto;position:relative;overflow:hidden}
+    .testi-track{display:flex;transition:transform .5s ease}
+    .testi-slide{min-width:100%;padding:40px 20px;text-align:center}
+    .testi-quote{font-size:1.1rem;font-style:italic;color:var(--gray-300);line-height:1.9;margin-bottom:22px;position:relative}
+    .testi-quote::before{content:'\201C';font-size:4.5rem;font-family:var(--font-display);color:var(--orange);opacity:.2;position:absolute;top:-24px;left:50%;transform:translateX(-50%)}
+    .testi-name{font-weight:700;color:#fff}
+    .testi-role{font-size:.82rem;color:var(--orange)}
+    .dots{display:flex;justify-content:center;gap:8px;margin-top:16px}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--gray-700);cursor:pointer;border:none;transition:all .3s}
+    .dot.active{background:var(--orange);width:28px;border-radius:5px}
+
+    /* ========== CONTACT ========== */
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+    .contact-card{background:var(--dark-card);border-radius:var(--radius);padding:22px;display:flex;align-items:flex-start;gap:16px;border:1px solid rgba(255,255,255,.04);margin-bottom:16px}
+    .contact-card i{font-size:1.2rem;color:var(--orange);margin-top:4px}
+    .contact-card h4{font-size:.92rem;margin-bottom:4px}
+    .contact-card p,.contact-card a{font-size:.88rem;color:var(--gray-500)}
+    .form-group{margin-bottom:18px}
+    .form-group label{display:block;font-size:.88rem;font-weight:600;color:var(--gray-300);margin-bottom:6px}
+    .form-ctrl{width:100%;padding:13px 16px;background:var(--dark-card);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-sm);color:var(--gray-300);font-family:var(--font-body);font-size:.92rem;transition:border-color var(--transition)}
+    .form-ctrl:focus{outline:none;border-color:var(--orange);box-shadow:0 0 0 3px rgba(232,90,30,.12)}
+    .form-ctrl::placeholder{color:var(--gray-700)}
+    textarea.form-ctrl{resize:vertical;min-height:120px}
+    select.form-ctrl{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center}
+    .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .form-ok{display:none;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);color:#22c55e;padding:14px;border-radius:var(--radius-sm);text-align:center;font-weight:600;margin-top:14px}
+    .form-ok.show{display:block}
+
+    /* ========== PARTNERS ========== */
+    .partners-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+    .partner-card{background:var(--dark-card);border-radius:var(--radius);padding:28px 20px;display:flex;align-items:center;justify-content:center;min-height:110px;border:1px solid rgba(255,255,255,.04);transition:all var(--transition)}
+    .partner-card:hover{border-color:rgba(232,90,30,.15);transform:translateY(-3px)}
+    .partner-card span{font-family:var(--font-display);font-weight:700;font-size:.9rem;color:var(--gray-500);text-align:center}
+
+    /* ========== CTA BANNER ========== */
+    .cta-banner{padding:80px 0;text-align:center;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--orange),var(--purple))}
+    .cta-banner::before{content:'';position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg width='30' height='30' viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='15' cy='15' r='1' fill='%23fff'/%3E%3C/svg%3E")}
+    .cta-banner *{position:relative}
+    .cta-banner h2{font-size:clamp(1.5rem,3vw,2.2rem);margin-bottom:12px}
+    .cta-banner p{font-size:1rem;color:rgba(255,255,255,.8);margin-bottom:28px}
+
+    /* ========== DOCUMENTS ========== */
+    .docs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+    .doc-card{background:var(--dark-card);border-radius:var(--radius);padding:22px;display:flex;align-items:flex-start;gap:16px;border:1px solid rgba(255,255,255,.04);transition:all var(--transition)}
+    .doc-card:hover{border-color:rgba(232,90,30,.15);transform:translateY(-3px)}
+    .doc-icon{width:46px;height:46px;background:rgba(232,90,30,.08);border-radius:var(--radius-sm);display:flex;align-items:center;justify-content:center;font-size:1.1rem;color:var(--orange);flex-shrink:0}
+    .doc-info h3{font-size:.95rem;margin-bottom:4px}
+    .doc-info p{font-size:.8rem;color:var(--gray-500);margin-bottom:6px}
+    .doc-link{font-size:.82rem;font-weight:600;color:var(--orange);display:inline-flex;align-items:center;gap:4px}
+
+    /* ========== MEMBERSHIP ========== */
+    .benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:50px}
+    .benefit-card{background:var(--dark-card);border-radius:var(--radius);padding:28px 22px;text-align:center;border:1px solid rgba(255,255,255,.04)}
+    .benefit-card i{font-size:1.8rem;color:var(--orange);margin-bottom:14px;display:block}
+    .benefit-card h3{font-size:.95rem;margin-bottom:6px}
+    .benefit-card p{font-size:.82rem;color:var(--gray-500)}
+
+    /* ========== GALLERY ========== */
+    .gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+    .gallery-item{border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:linear-gradient(135deg,rgba(232,90,30,.08),rgba(107,76,154,.08));display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--gray-500);border:1px solid rgba(255,255,255,.04);transition:all var(--transition)}
+    .gallery-item:hover{border-color:rgba(232,90,30,.15);transform:translateY(-3px)}
+    .gallery-item i{font-size:2rem;color:var(--orange);opacity:.35;margin-bottom:8px}
+    .gallery-item span{font-size:.82rem}
+
+    /* ========== SOCIAL ========== */
+    .socials{display:flex;gap:10px}
+    .soc-link{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;color:var(--gray-500);font-size:1rem;transition:all var(--transition);border:1px solid rgba(255,255,255,.06)}
+    .soc-link:hover{background:var(--orange);color:#fff;border-color:var(--orange);transform:translateY(-3px)}
+
+    /* ========== FOOTER ========== */
+    .footer{background:var(--dark);border-top:1px solid rgba(255,255,255,.04);padding:56px 0 0}
+    .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:36px;padding-bottom:36px}
+    .footer-brand p{font-size:.88rem;color:var(--gray-500);margin:14px 0 18px;max-width:260px}
+    .footer h4{font-size:.9rem;font-weight:700;margin-bottom:16px;color:#fff}
+    .flinks a{display:block;font-size:.86rem;color:var(--gray-500);padding:4px 0;transition:color .3s}
+    .flinks a:hover{color:var(--orange)}
+    .footer-bottom{border-top:1px solid rgba(255,255,255,.04);padding:18px 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+    .footer-bottom p{font-size:.78rem;color:var(--gray-700)}
+
+    /* ========== SCROLL TOP ========== */
+    .scroll-top{position:fixed;bottom:24px;right:24px;width:46px;height:46px;border-radius:50%;background:var(--orange);color:#fff;border:none;font-size:1.1rem;cursor:pointer;opacity:0;visibility:hidden;transition:all .3s;z-index:999;box-shadow:0 4px 16px var(--orange-glow)}
+    .scroll-top.show{opacity:1;visibility:visible}
+    .scroll-top:hover{background:var(--orange-dark);transform:translateY(-3px)}
+
+    /* ========== PAGE NAV (internal page links) ========== */
+    .page-nav{display:flex;justify-content:center;gap:8px;margin-bottom:40px;flex-wrap:wrap}
+    .page-nav a{padding:10px 22px;border-radius:50px;font-size:.85rem;font-weight:600;color:var(--gray-500);background:var(--dark-card);border:1px solid rgba(255,255,255,.06);transition:all var(--transition)}
+    .page-nav a:hover,.page-nav a.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+
+    /* ========== ANIMATIONS ========== */
+    .anim{opacity:0;transform:translateY(28px);transition:opacity .55s ease,transform .55s ease}
+    .anim.vis{opacity:1;transform:translateY(0)}
+    .anim-left{opacity:0;transform:translateX(-28px);transition:opacity .55s ease,transform .55s ease}
+    .anim-left.vis{opacity:1;transform:translateX(0)}
+    .anim-right{opacity:0;transform:translateX(28px);transition:opacity .55s ease,transform .55s ease}
+    .anim-right.vis{opacity:1;transform:translateX(0)}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    .stagger>*{opacity:0;transform:translateY(20px);transition:opacity .45s ease,transform .45s ease}
+    .stagger.vis>*{opacity:1;transform:translateY(0)}
+
+    /* ========== RESPONSIVE ========== */
+    @media(max-width:1024px){
+      .hero-grid{grid-template-columns:1fr;text-align:center}
+      .hero-content{max-width:100%;margin:0 auto}
+      .hero-desc{margin:0 auto 36px}
+      .hero-actions{justify-content:center}
+      .hero-circle{width:280px;height:280px}
+      .hero-logo-text{font-size:2rem}
+      .float-card{display:none}
+      .about-split{grid-template-columns:1fr}
+      .about-visual{height:240px}
+      .contact-grid{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:768px){
+      .nav-links{position:fixed;top:0;right:-100%;width:280px;height:100vh;background:var(--dark);flex-direction:column;padding:80px 24px 24px;gap:4px;transition:right .35s ease;box-shadow:-4px 0 30px rgba(0,0,0,.5);overflow-y:auto;z-index:1000}
+      .nav-links.open{right:0}
+      .nav-links a{width:100%;text-align:left;padding:12px 16px}
+      .hamburger{display:flex}
+      .impact-row{grid-template-columns:1fr 1fr}
+      .prog-grid{grid-template-columns:1fr}
+      .val-grid{grid-template-columns:1fr}
+      .team-grid{grid-template-columns:1fr 1fr}
+      .blog-grid{grid-template-columns:1fr}
+      .docs-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:1fr 1fr}
+      .partners-grid{grid-template-columns:1fr 1fr}
+      .footer-grid{grid-template-columns:1fr}
+      .form-row{grid-template-columns:1fr}
+      .benefit-grid{grid-template-columns:1fr}
+      .sec{padding:64px 0}
+    }
+    @media(max-width:480px){
+      .impact-row{grid-template-columns:1fr}
+      .team-grid{grid-template-columns:1fr}
+      .gallery-grid{grid-template-columns:1fr}
+      .hero-circle{width:220px;height:220px}
+      .hero-logo-text{font-size:1.6rem}
+    }
+  </style>
+</head>
+<body>
+  <a href="#accueil" class="skip-link">Aller au contenu principal</a>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" role="navigation" aria-label="Navigation principale">
+    <div class="container nav-inner">
+      <a href="#accueil" class="nav-brand" aria-label="Accueil Wendia Fáabà">
+        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="18" cy="18" r="17" stroke="#E85A1E" stroke-width="2"/><text x="18" y="23" text-anchor="middle" font-family="Georgia" font-weight="800" font-size="14" fill="#E85A1E">W</text></svg>
+        Wendia Fáabà
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#accueil" class="active">Accueil</a>
+        <a href="#apropos">À propos</a>
+        <a href="#gouvernance">Gouvernance</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#actualites">Actualités</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#documents">Documents</a>
+        <a href="#partenaires">Partenaires</a>
+        <a href="#contact">Contact</a>
+        <a href="#adhesion" class="nav-cta">Adhérer</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Ouvrir le menu"><span></span><span></span><span></span></button>
+    </div>
+  </nav>
+
+  <main>
+
+    <!-- ========== MODIFIER: TITRE HERO — Changez le titre principal ========== -->
+    <section class="hero" id="accueil" aria-label="Bannière principale">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-dots" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge anim"><i class="fas fa-hand-fist"></i> Association de jeunes — Bénin</div>
+          <!-- MODIFIER: SLOGAN — Changez le titre ci-dessous -->
+          <h1 class="hero-title anim">Ensemble pour une<br><span class="hl">jeunesse</span> épanouie</h1>
+          <!-- MODIFIER: DESCRIPTION HERO -->
+          <p class="hero-slogan anim">« Plus rien pour nous sans nous ! »</p>
+          <p class="hero-desc anim">Wendia Fáabà œuvre pour la promotion des droits en santé sexuelle et reproductive, la lutte contre les violences faites aux jeunes, l'autonomisation économique et la cohésion sociale au Bénin.</p>
+          <div class="hero-actions anim">
+            <a href="#programmes" class="btn btn-primary"><i class="fas fa-arrow-right"></i> Nos programmes</a>
+            <a href="#adhesion" class="btn btn-outline"><i class="fas fa-users"></i> Nous rejoindre</a>
+          </div>
+        </div>
+        <div class="hero-visual anim">
+          <div class="hero-circle">
+            <div class="hero-logo-text">Wendia<br>Fáabà<small>Plus rien pour nous sans nous !</small></div>
+            <div class="float-card fc1"><div class="fc-num">500+</div><div class="fc-lbl">Jeunes touchés</div></div>
+            <div class="float-card fc2"><div class="fc-num">15+</div><div class="fc-lbl">Projets réalisés</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: IMPACTS — Changez les chiffres (data-count) et textes ========== -->
+    <section class="sec sec-dark" id="impacts">
+      <div class="container">
+        <div class="sec-header anim">
+          <span class="sec-label">Nos impacts</span>
+          <h2 class="sec-title">Des résultats concrets pour la jeunesse</h2>
+          <div class="sec-line"></div>
+        </div>
+        <div class="impact-row stagger anim">
+          <div class="impact-card"><div class="impact-icon"><i class="fas fa-users"></i></div><div class="impact-num" data-count="500" data-suffix="+">0</div><div class="impact-lbl">Jeunes sensibilisés</div></div>
+          <div class="impact-card"><div class="impact-icon"><i class="fas fa-project-diagram"></i></div><div class="impact-num" data-count="15" data-suffix="+">0</div><div class="impact-lbl">Projets menés</div></div>
+          <div class="impact-card"><div class="impact-icon"><i class="fas fa-map-marker-alt"></i></div><div class="impact-num" data-count="5">0</div><div class="impact-lbl">Communes couvertes</div></div>
+          <div class="impact-card"><div class="impact-icon"><i class="fas fa-handshake"></i></div><div class="impact-num" data-count="10" data-suffix="+">0</div><div class="impact-lbl">Partenaires</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: MISSION et VISION — Changez les textes ci-dessous ========== -->
+    <section class="sec sec-darker" id="apropos">
+      <div class="container">
+        <div class="sec-header anim">
+          <span class="sec-label">Qui sommes-nous</span>
+          <h2 class="sec-title">À propos de Wendia Fáabà</h2>
+          <div class="sec-line"></div>
+        </div>
+        <div class="about-split" style="margin-bottom:60px">
+          <div class="about-content anim-left">
+            <span class="sec-label" style="text-align:left">Notre mission</span>
+            <h2>Promouvoir les droits et l'épanouissement des jeunes</h2>
+            <p>L'Association Wendia Fáabà est une organisation de jeunes basée à Parakou, au Bénin. Nous travaillons à la promotion des droits en santé sexuelle et reproductive, à la lutte contre les violences, à l'autonomisation économique et à la cohésion sociale.</p>
+            <p>Notre devise, « Plus rien pour nous sans nous ! », reflète notre engagement pour une participation active et significative des jeunes dans les décisions qui les concernent.</p>
+          </div>
+          <div class="about-visual anim-right"><i class="fas fa-hands-holding-circle"></i></div>
+        </div>
+        <div class="about-split">
+          <div class="about-visual anim-left"><i class="fas fa-lightbulb"></i></div>
+          <div class="about-content anim-right">
+            <span class="sec-label" style="text-align:left">Notre vision</span>
+            <h2>Un Bénin juste et inclusif</h2>
+            <p>Nous aspirons à une société béninoise juste, inclusive et pacifique où les jeunes jouissent pleinement de leurs droits, participent activement au développement et vivent dans la dignité.</p>
+            <p>Chaque jeune, indépendamment de son genre, de son origine ou de sa condition sociale, mérite d'avoir accès à l'information, aux services et aux opportunités nécessaires à son épanouissement.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: VALEURS — Ajoutez ou modifiez les valeurs ========== -->
+    <section class="sec sec-dark">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Nos valeurs</span><h2 class="sec-title">Les principes qui nous guident</h2><div class="sec-line"></div></div>
+        <div class="val-grid stagger anim">
+          <div class="val-card"><i class="fas fa-scale-balanced"></i><h3>Justice &amp; Équité</h3><p>Accès équitable aux droits et opportunités pour chaque jeune, sans discrimination.</p></div>
+          <div class="val-card"><i class="fas fa-people-group"></i><h3>Inclusion</h3><p>Nous valorisons la diversité et veillons à ce que chaque voix soit entendue.</p></div>
+          <div class="val-card"><i class="fas fa-hand-holding-heart"></i><h3>Solidarité</h3><p>Nous agissons ensemble pour un impact collectif durable et significatif.</p></div>
+          <div class="val-card"><i class="fas fa-eye"></i><h3>Transparence</h3><p>Nous rendons compte de nos actions avec honnêteté envers nos membres.</p></div>
+          <div class="val-card"><i class="fas fa-rocket"></i><h3>Innovation</h3><p>Solutions créatives et adaptées aux réalités de la jeunesse béninoise.</p></div>
+          <div class="val-card"><i class="fas fa-dove"></i><h3>Paix</h3><p>Promotion du dialogue, de la tolérance et de la résolution pacifique des conflits.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: GOUVERNANCE — Modifiez les onglets et membres ========== -->
+    <section class="sec sec-darker" id="gouvernance">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Structure organisationnelle</span><h2 class="sec-title">Notre Gouvernance</h2><p class="sec-sub">Quatre organes complémentaires pour une gestion efficace et transparente.</p><div class="sec-line"></div></div>
+        <div class="gov-tabs" role="tablist">
+          <button class="gov-tab active" data-tab="ag">Assemblée Générale</button>
+          <button class="gov-tab" data-tab="ca">Conseil d'Administration</button>
+          <button class="gov-tab" data-tab="de">Direction Exécutive</button>
+          <button class="gov-tab" data-tab="audit">Comité d'Audit</button>
+        </div>
+        <div class="gov-panel active" id="ag">
+          <div class="val-grid stagger anim">
+            <div class="val-card"><i class="fas fa-gavel"></i><h3>Pouvoir décisionnel</h3><p>Approuve les statuts, budgets et rapports d'activités annuels.</p></div>
+            <div class="val-card"><i class="fas fa-vote-yea"></i><h3>Élections</h3><p>Élit et révoque les membres du CA et du Comité d'Audit.</p></div>
+            <div class="val-card"><i class="fas fa-compass"></i><h3>Orientations</h3><p>Définit les grandes orientations stratégiques de l'association.</p></div>
+          </div>
+        </div>
+        <div class="gov-panel" id="ca">
+          <div class="team-grid stagger anim">
+            <div class="team-card"><div class="team-avatar">P</div><h3>Président·e du CA</h3><p class="team-role">Présidence</p><p>Préside les réunions et représente l'association.</p></div>
+            <div class="team-card"><div class="team-avatar">VP</div><h3>Vice-Président·e</h3><p class="team-role">Vice-Présidence</p><p>Assiste le·la Président·e et assure l'intérim.</p></div>
+            <div class="team-card"><div class="team-avatar">SG</div><h3>Secrétaire Général·e</h3><p class="team-role">Secrétariat</p><p>Gère la correspondance et les archives.</p></div>
+            <div class="team-card"><div class="team-avatar">T</div><h3>Trésorier·ère</h3><p class="team-role">Finances</p><p>Gère les finances et les rapports financiers.</p></div>
+          </div>
+        </div>
+        <div class="gov-panel" id="de">
+          <div class="team-grid stagger anim">
+            <div class="team-card"><div class="team-avatar">DE</div><h3>Directeur·rice Exécutif·ve</h3><p class="team-role">Direction</p><p>Coordonne l'ensemble des activités.</p></div>
+            <div class="team-card"><div class="team-avatar">CP</div><h3>Chargé·e de Programmes</h3><p class="team-role">Programmes</p><p>Planifie et évalue les programmes.</p></div>
+            <div class="team-card"><div class="team-avatar">CF</div><h3>Chargé·e des Finances</h3><p class="team-role">Administration</p><p>Gère la comptabilité opérationnelle.</p></div>
+            <div class="team-card"><div class="team-avatar">CC</div><h3>Chargé·e de Communication</h3><p class="team-role">Communication</p><p>Gère la visibilité et les réseaux sociaux.</p></div>
+          </div>
+        </div>
+        <div class="gov-panel" id="audit">
+          <div class="val-grid stagger anim">
+            <div class="val-card"><i class="fas fa-file-invoice-dollar"></i><h3>Contrôle financier</h3><p>Vérifie la régularité des opérations financières.</p></div>
+            <div class="val-card"><i class="fas fa-clipboard-check"></i><h3>Audit des programmes</h3><p>Évalue l'efficacité des programmes et projets.</p></div>
+            <div class="val-card"><i class="fas fa-chart-line"></i><h3>Recommandations</h3><p>Formule des propositions d'amélioration.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: PROGRAMMES — Changez les 4 axes stratégiques ========== -->
+    <section class="sec sec-dark" id="programmes">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Nos domaines d'action</span><h2 class="sec-title">Programmes &amp; Projets</h2><p class="sec-sub">Quatre axes stratégiques majeurs pour transformer la vie des jeunes béninois.</p><div class="sec-line"></div></div>
+        <div class="prog-grid stagger anim">
+          <div class="prog-card">
+            <div class="prog-icon"><i class="fas fa-heartbeat"></i></div>
+            <h3>DSSR</h3>
+            <p>Promotion des droits en santé sexuelle et reproductive. Sensibilisation, pairs éducateurs, prévention des grossesses précoces et IST/VIH.</p>
+            <span class="prog-link">En savoir plus <i class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><i class="fas fa-shield-halved"></i></div>
+            <h3>Lutte contre les violences</h3>
+            <p>Prévention et réponse aux VBG, protection des jeunes filles, accompagnement psychosocial et juridique des survivants.</p>
+            <span class="prog-link">En savoir plus <i class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><i class="fas fa-briefcase"></i></div>
+            <h3>Autonomisation économique</h3>
+            <p>Formation en entrepreneuriat, accompagnement à la création d'entreprise, mentorat et insertion économique des jeunes.</p>
+            <span class="prog-link">En savoir plus <i class="fas fa-arrow-right"></i></span>
+          </div>
+          <div class="prog-card">
+            <div class="prog-icon"><i class="fas fa-dove"></i></div>
+            <h3>Cohésion sociale &amp; Paix</h3>
+            <p>Dialogue intercommunautaire, éducation citoyenne, ateliers de médiation et forums de jeunes pour la paix.</p>
+            <span class="prog-link">En savoir plus <i class="fas fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: ACTUALITES — Ajoutez vos articles ici ========== -->
+    <section class="sec sec-darker" id="actualites">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Actualités &amp; Projets phares</span><h2 class="sec-title">Nos actions marquantes</h2><div class="sec-line"></div></div>
+        <div class="blog-grid stagger anim">
+          <div class="blog-card"><div class="blog-thumb"><i class="fas fa-bullhorn"></i></div><div class="blog-body"><span class="blog-tag">Sensibilisation</span><h3>Campagne DSSR dans les écoles de Parakou</h3><p>Plus de 150 élèves sensibilisés sur leurs droits en santé reproductive.</p><div class="blog-meta"><span><i class="fas fa-calendar"></i> Mars 2024</span><span><i class="fas fa-map-pin"></i> Parakou</span></div></div></div>
+          <div class="blog-card"><div class="blog-thumb"><i class="fas fa-handshake"></i></div><div class="blog-body"><span class="blog-tag">Partenariat</span><h3>Nouveau partenariat pour l'autonomisation des jeunes filles</h3><p>Accord pour renforcer les capacités économiques de 100 jeunes filles dans le Borgou.</p><div class="blog-meta"><span><i class="fas fa-calendar"></i> Fév 2024</span><span><i class="fas fa-map-pin"></i> Borgou</span></div></div></div>
+          <div class="blog-card"><div class="blog-thumb"><i class="fas fa-graduation-cap"></i></div><div class="blog-body"><span class="blog-tag">Formation</span><h3>Bootcamp Entrepreneuriat — Promotion 2023</h3><p>50 jeunes ont complété notre programme intensif de formation en entrepreneuriat.</p><div class="blog-meta"><span><i class="fas fa-calendar"></i> Nov 2023</span><span><i class="fas fa-map-pin"></i> Parakou</span></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: TEMOIGNAGES — Changez les témoignages ========== -->
+    <section class="sec sec-dark">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Témoignages</span><h2 class="sec-title">Ce qu'ils disent de nous</h2><div class="sec-line"></div></div>
+        <div class="testi-wrap anim">
+          <div class="testi-track" id="testiTrack">
+            <div class="testi-slide"><p class="testi-quote">Grâce à Wendia Fáabà, j'ai compris mes droits en santé reproductive. Aujourd'hui, je suis une ambassadrice de la DSSR dans ma communauté.</p><p class="testi-name">Aïcha D.</p><p class="testi-role">Bénéficiaire, Parakou</p></div>
+            <div class="testi-slide"><p class="testi-quote">L'association m'a permis de développer mon projet d'entrepreneuriat et de devenir financièrement autonome. Je recommande vivement.</p><p class="testi-name">Mohamed K.</p><p class="testi-role">Jeune entrepreneur</p></div>
+            <div class="testi-slide"><p class="testi-quote">Les formations en leadership et en résolution de conflits m'ont transformé. Je suis maintenant un artisan de paix dans mon quartier.</p><p class="testi-name">Salimatou B.</p><p class="testi-role">Volontaire</p></div>
+          </div>
+          <div class="dots" id="dotsWrap"><button class="dot active"></button><button class="dot"></button><button class="dot"></button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: GALERIE — Remplacez les placeholders par des images ========== -->
+    <section class="sec sec-darker" id="galerie">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Photos &amp; Vidéos</span><h2 class="sec-title">Notre Galerie</h2><div class="sec-line"></div></div>
+        <div class="gallery-grid stagger anim">
+          <div class="gallery-item"><i class="fas fa-users"></i><span>Sensibilisation DSSR</span></div>
+          <div class="gallery-item"><i class="fas fa-chalkboard-teacher"></i><span>Formation entrepreneuriat</span></div>
+          <div class="gallery-item"><i class="fas fa-hands-holding-circle"></i><span>Forum pour la paix</span></div>
+          <div class="gallery-item"><i class="fas fa-microphone"></i><span>Plaidoyer communautaire</span></div>
+          <div class="gallery-item"><i class="fas fa-people-group"></i><span>Assemblée Générale</span></div>
+          <div class="gallery-item"><i class="fas fa-award"></i><span>Cérémonie de remise</span></div>
+        </div>
+        <p style="text-align:center;margin-top:32px;color:var(--gray-700);font-size:.88rem"><i class="fas fa-info-circle"></i> Les photos seront ajoutées au fur et à mesure de nos activités.</p>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: DOCUMENTS — Ajoutez vos liens de téléchargement ========== -->
+    <section class="sec sec-dark" id="documents">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Transparence</span><h2 class="sec-title">Documents Officiels</h2><div class="sec-line"></div></div>
+        <div class="docs-grid stagger anim">
+          <div class="doc-card"><div class="doc-icon"><i class="fas fa-file-contract"></i></div><div class="doc-info"><h3>Statuts de l'association</h3><p>Document fondateur et règles de fonctionnement.</p><span class="doc-link"><i class="fas fa-download"></i> Télécharger</span></div></div>
+          <div class="doc-card"><div class="doc-icon"><i class="fas fa-book"></i></div><div class="doc-info"><h3>Règlement intérieur</h3><p>Règles internes complémentaires aux statuts.</p><span class="doc-link"><i class="fas fa-download"></i> Télécharger</span></div></div>
+          <div class="doc-card"><div class="doc-icon"><i class="fas fa-chart-bar"></i></div><div class="doc-info"><h3>Rapport d'activités 2023</h3><p>Bilan détaillé des activités et résultats.</p><span class="doc-link"><i class="fas fa-download"></i> Télécharger</span></div></div>
+          <div class="doc-card"><div class="doc-icon"><i class="fas fa-coins"></i></div><div class="doc-info"><h3>Rapport financier 2023</h3><p>État financier annuel de l'association.</p><span class="doc-link"><i class="fas fa-download"></i> Télécharger</span></div></div>
+          <div class="doc-card"><div class="doc-icon"><i class="fas fa-bullseye"></i></div><div class="doc-info"><h3>Plan stratégique</h3><p>Orientations et plan d'action pluriannuel.</p><span class="doc-link"><i class="fas fa-download"></i> Télécharger</span></div></div>
+          <div class="doc-card"><div class="doc-icon"><i class="fas fa-certificate"></i></div><div class="doc-info"><h3>Récépissé de reconnaissance</h3><p>Reconnaissance légale par les autorités.</p><span class="doc-link"><i class="fas fa-download"></i> Télécharger</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: PARTENAIRES — Remplacez par les logos des partenaires ========== -->
+    <section class="sec sec-darker" id="partenaires">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Ils nous soutiennent</span><h2 class="sec-title">Nos Partenaires</h2><div class="sec-line"></div></div>
+        <div class="partners-grid stagger anim">
+          <div class="partner-card"><span>Partenaire 1</span></div>
+          <div class="partner-card"><span>Partenaire 2</span></div>
+          <div class="partner-card"><span>Partenaire 3</span></div>
+          <div class="partner-card"><span>Partenaire 4</span></div>
+          <div class="partner-card"><span>Partenaire 5</span></div>
+          <div class="partner-card"><span>Partenaire 6</span></div>
+        </div>
+        <div style="text-align:center;margin-top:40px" class="anim">
+          <p style="color:var(--gray-500);margin-bottom:16px">Vous souhaitez devenir partenaire ?</p>
+          <a href="#contact" class="btn btn-outline"><i class="fas fa-handshake"></i> Proposer un partenariat</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: CONTACT INFO et FORMULAIRE CONTACT ========== -->
+    <section class="sec sec-dark" id="contact">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Contactez-nous</span><h2 class="sec-title">Restons en contact</h2><div class="sec-line"></div></div>
+        <div class="contact-grid">
+          <div class="anim-left">
+            <div class="contact-card"><i class="fas fa-map-marker-alt"></i><div><h4>Adresse</h4><p>Parakou, Quartier Tranza, en face de l'hôtel Pluriel, Bénin</p></div></div>
+            <div class="contact-card"><i class="fas fa-phone"></i><div><h4>Téléphones</h4><p><a href="tel:+22991255807">+229 01 91 25 58 07</a><br><a href="tel:+22961915161">+229 01 61 91 51 61</a></p></div></div>
+            <div class="contact-card"><i class="fas fa-clock"></i><div><h4>Horaires</h4><p>Lun — Ven : 8h — 17h &bull; Sam : 9h — 13h</p></div></div>
+            <div class="contact-card"><i class="fas fa-share-alt"></i><div><h4>Réseaux sociaux</h4><div class="socials" style="margin-top:8px"><a href="#" class="soc-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a><a href="#" class="soc-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a><a href="#" class="soc-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a></div></div></div>
+          </div>
+          <div class="anim-right">
+            <form id="contactForm" novalidate>
+              <div class="form-row">
+                <div class="form-group"><label for="c-name">Nom complet *</label><input type="text" id="c-name" class="form-ctrl" placeholder="Votre nom" required></div>
+                <div class="form-group"><label for="c-email">Email *</label><input type="email" id="c-email" class="form-ctrl" placeholder="votre@email.com" required></div>
+              </div>
+              <div class="form-group"><label for="c-subject">Objet</label>
+                <select id="c-subject" class="form-ctrl"><option value="">Sélectionnez</option><option>Demande d'information</option><option>Partenariat</option><option>Adhésion</option><option>Bénévolat</option><option>Autre</option></select>
+              </div>
+              <div class="form-group"><label for="c-msg">Message *</label><textarea id="c-msg" class="form-ctrl" placeholder="Votre message..." required></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-paper-plane"></i> Envoyer</button>
+              <div class="form-ok" id="contactOk"><i class="fas fa-check-circle"></i> Message envoyé avec succès !</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: FORMULAIRE ADHESION ========== -->
+    <section class="sec sec-darker" id="adhesion">
+      <div class="container">
+        <div class="sec-header anim"><span class="sec-label">Rejoignez-nous</span><h2 class="sec-title">Devenir membre</h2><p class="sec-sub">Intégrez un réseau dynamique de jeunes leaders et acteurs du changement au Bénin.</p><div class="sec-line"></div></div>
+        <div class="benefit-grid stagger anim">
+          <div class="benefit-card"><i class="fas fa-users"></i><h3>Réseau de jeunes engagés</h3><p>Rejoignez un réseau dynamique de leaders.</p></div>
+          <div class="benefit-card"><i class="fas fa-graduation-cap"></i><h3>Formations gratuites</h3><p>Leadership, entrepreneuriat, DSSR et plus.</p></div>
+          <div class="benefit-card"><i class="fas fa-microphone"></i><h3>Votre voix compte</h3><p>Participez aux décisions stratégiques.</p></div>
+        </div>
+        <div style="max-width:660px;margin:0 auto" class="anim">
+          <form id="memberForm" novalidate>
+            <div class="form-row">
+              <div class="form-group"><label for="m-nom">Nom *</label><input type="text" id="m-nom" class="form-ctrl" placeholder="Votre nom" required></div>
+              <div class="form-group"><label for="m-prenom">Prénom *</label><input type="text" id="m-prenom" class="form-ctrl" placeholder="Votre prénom" required></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label for="m-email">Email *</label><input type="email" id="m-email" class="form-ctrl" placeholder="votre@email.com" required></div>
+              <div class="form-group"><label for="m-tel">Téléphone *</label><input type="tel" id="m-tel" class="form-ctrl" placeholder="+229 XX XX XX XX" required></div>
+            </div>
+            <div class="form-group"><label for="m-ville">Commune *</label><input type="text" id="m-ville" class="form-ctrl" placeholder="Ex : Parakou" required></div>
+            <div class="form-group"><label for="m-motiv">Motivation *</label><textarea id="m-motiv" class="form-ctrl" placeholder="Pourquoi souhaitez-vous nous rejoindre ?" required></textarea></div>
+            <button type="submit" class="btn btn-primary" style="width:100%"><i class="fas fa-user-plus"></i> Soumettre ma demande</button>
+            <div class="form-ok" id="memberOk"><i class="fas fa-check-circle"></i> Demande d'adhésion envoyée avec succès !</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== MODIFIER: BANNIERE APPEL A ACTION ========== -->
+    <section class="cta-banner">
+      <div class="container">
+        <h2 class="anim">Envie de faire la différence ?</h2>
+        <p class="anim">Rejoignez Wendia Fáabà et contribuez à bâtir un Bénin plus juste et inclusif.</p>
+        <a href="#adhesion" class="btn btn-white anim"><i class="fas fa-hand-holding-heart"></i> Devenir membre</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== MODIFIER: PIED DE PAGE — Téléphones, adresse, réseaux sociaux ========== -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3 style="color:var(--orange);font-size:1.2rem">Wendia Fáabà</h3>
+          <p>Association de jeunes engagée pour les droits, l'autonomisation et la paix au Bénin.</p>
+          <!-- MODIFIER: RESEAUX SOCIAUX — Remplacez # par vos vrais liens Facebook, Instagram, TikTok -->
+          <div class="socials">
+            <a href="#" class="soc-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="soc-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="soc-link" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+        <div><h4>Navigation</h4><div class="flinks"><a href="#accueil">Accueil</a><a href="#apropos">À propos</a><a href="#gouvernance">Gouvernance</a><a href="#programmes">Programmes</a></div></div>
+        <div><h4>Ressources</h4><div class="flinks"><a href="#actualites">Actualités</a><a href="#galerie">Galerie</a><a href="#documents">Documents</a><a href="#partenaires">Partenaires</a></div></div>
+        <!-- MODIFIER: TELEPHONES — Changez les numéros ci-dessous -->
+        <div><h4>Contact</h4><div class="flinks"><a href="tel:+22991255807"><i class="fas fa-phone"></i> 01 91 25 58 07</a><a href="tel:+22961915161"><i class="fas fa-phone"></i> 01 61 91 51 61</a><a href="#contact"><i class="fas fa-envelope"></i> Nous écrire</a><a href="#adhesion"><i class="fas fa-user-plus"></i> Adhérer</a></div></div>
+      </div>
+      <div class="footer-bottom">
+        <!-- MODIFIER: ADRESSE — Changez l'adresse ci-dessous -->
+        <p>&copy; 2024 Association Wendia Fáabà — Tous droits réservés.</p>
+        <p>Siège : Parakou, Quartier Tranza, en face de l'hôtel Pluriel.</p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Retour en haut"><i class="fas fa-chevron-up"></i></button>
+
+  <script>
+    document.addEventListener('DOMContentLoaded',()=>{
+      'use strict';
+
+      /* --- Hamburger --- */
+      const ham=document.getElementById('hamburger'),nav=document.getElementById('navLinks');
+      ham&&ham.addEventListener('click',()=>{ham.classList.toggle('active');nav.classList.toggle('open');document.body.style.overflow=nav.classList.contains('open')?'hidden':''});
+      nav&&nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{ham.classList.remove('active');nav.classList.remove('open');document.body.style.overflow=''}));
+
+      /* --- Navbar scroll --- */
+      const nb=document.querySelector('.navbar');
+      window.addEventListener('scroll',()=>{nb&&nb.classList.toggle('scrolled',scrollY>50)},{passive:true});
+
+      /* --- Scroll top --- */
+      const st=document.getElementById('scrollTop');
+      window.addEventListener('scroll',()=>{st&&st.classList.toggle('show',scrollY>500)},{passive:true});
+      st&&st.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+      /* --- Active nav link on scroll --- */
+      const sections=document.querySelectorAll('section[id]');
+      const navA=document.querySelectorAll('.nav-links a');
+      window.addEventListener('scroll',()=>{
+        let cur='';
+        sections.forEach(s=>{if(scrollY>=s.offsetTop-120)cur=s.getAttribute('id')});
+        navA.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')});
+      },{passive:true});
+
+      /* --- Intersection Observer Animations --- */
+      const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');obs.unobserve(e.target)}})},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+      document.querySelectorAll('.anim,.anim-left,.anim-right,.stagger').forEach(el=>obs.observe(el));
+
+      /* --- Stagger delays --- */
+      document.querySelectorAll('.stagger').forEach(p=>{
+        Array.from(p.children).forEach((c,i)=>{c.style.transitionDelay=i*.07+'s'});
+      });
+
+      /* --- Counters --- */
+      const cObs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animC(e.target);cObs.unobserve(e.target)}})},{threshold:.3});
+      document.querySelectorAll('[data-count]').forEach(c=>cObs.observe(c));
+      function animC(el){
+        const t=+el.dataset.count,s=el.dataset.suffix||'',dur=2000,start=performance.now();
+        (function up(now){
+          const p=Math.min((now-start)/dur,1),eased=1-Math.pow(1-p,3);
+          el.textContent=Math.floor(eased*t).toLocaleString('fr-FR')+s;
+          if(p<1)requestAnimationFrame(up);
+        })(start);
+      }
+
+      /* --- Testimonials --- */
+      const track=document.getElementById('testiTrack'),dots=document.querySelectorAll('.dot');
+      let cur=0;const total=dots.length;
+      function goSlide(i){cur=i;track.style.transform='translateX(-'+i*100+'%)';dots.forEach((d,j)=>d.classList.toggle('active',j===i))}
+      dots.forEach((d,i)=>d.addEventListener('click',()=>goSlide(i)));
+      setInterval(()=>goSlide((cur+1)%total),6000);
+
+      /* --- Governance tabs --- */
+      document.querySelectorAll('.gov-tab').forEach(tab=>{
+        tab.addEventListener('click',()=>{
+          document.querySelectorAll('.gov-tab').forEach(t=>t.classList.remove('active'));
+          document.querySelectorAll('.gov-panel').forEach(p=>p.classList.remove('active'));
+          tab.classList.add('active');
+          const panel=document.getElementById(tab.dataset.tab);
+          if(panel){panel.classList.add('active');
+            panel.querySelectorAll('.stagger').forEach(s=>{s.classList.remove('vis');setTimeout(()=>s.classList.add('vis'),50)});
+          }
+        });
+      });
+
+      /* --- Contact form --- */
+      const cf=document.getElementById('contactForm');
+      cf&&cf.addEventListener('submit',e=>{
+        e.preventDefault();let ok=true;
+        cf.querySelectorAll('[required]').forEach(f=>{if(!f.value.trim()){f.style.borderColor='#ef4444';ok=false}else f.style.borderColor=''});
+        const em=cf.querySelector('[type=email]');
+        if(em&&em.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)){em.style.borderColor='#ef4444';ok=false}
+        if(ok){const s=document.getElementById('contactOk');s.classList.add('show');cf.reset();setTimeout(()=>s.classList.remove('show'),5000)}
+      });
+
+      /* --- Member form --- */
+      const mf=document.getElementById('memberForm');
+      mf&&mf.addEventListener('submit',e=>{
+        e.preventDefault();let ok=true;
+        mf.querySelectorAll('[required]').forEach(f=>{if(!f.value.trim()){f.style.borderColor='#ef4444';ok=false}else f.style.borderColor=''});
+        if(ok){const s=document.getElementById('memberOk');s.classList.add('show');mf.reset();setTimeout(()=>s.classList.remove('show'),5000)}
+      });
+
+      /* --- Parallax hero --- */
+      const hv=document.querySelector('.hero-visual');
+      if(hv&&innerWidth>768)window.addEventListener('scroll',()=>{if(scrollY<innerHeight)hv.style.transform='translateY('+scrollY*.12+'px)'},{passive:true});
+    });
+  </script>
+</body>
+</html>
